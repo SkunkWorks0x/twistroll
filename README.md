@@ -59,11 +59,16 @@ Visit [twistroll-production-60f7.up.railway.app](https://twistroll-production-60
 git clone https://github.com/SkunkWorks0x/twistroll.git
 cd twistroll
 cp .env.example .env
-# Fill in DEEPGRAM_API_KEY, ANTHROPIC_API_KEY, TAVILY_API_KEY, OPENAI_API_KEY
+# Fill in DEEPGRAM_API_KEY, ANTHROPIC_API_KEY, TAVILY_API_KEY and the embedding settings below
 ./start.sh
 ```
 
-Requires Node 18+ and API keys for Anthropic + Deepgram + Tavily + OpenAI in `.env` (see `.env.example`). The committed LanceDB corpus is embedded with OpenAI `text-embedding-3-small` (1536-dim), so `OPENAI_API_KEY` is required for retrieval to work. Set `EMBED_PROVIDER=ollama` and run a local Ollama daemon with `embeddinggemma` if you want to re-embed locally.
+Use Node 18+ and configure the service keys in `.env` using `.env.example`. The checkout excludes `data/lance-db/`. For archive retrieval, supply a populated LanceDB `episodes` table there and match its vectors to the provider.
+
+- `EMBED_PROVIDER=openai` uses `text-embedding-3-small` (1536 dimensions) and requires `OPENAI_API_KEY`.
+- `EMBED_PROVIDER=ollama` uses a local Ollama server with `embeddinggemma` (768 dimensions).
+
+Rebuild the archive vectors when switching providers.
 
 ## Built by
 
